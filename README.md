@@ -22,9 +22,9 @@ In the viewer: drag to rotate, scroll to zoom, slider to explode.
 | Turn-to-turn spacing | 0.5 mm |
 | Inductance (est.) | ≈ 7 µH (AL ≈ 0.45 µH/N², verify in FEA) |
 | Rdc (4 turns) | ≈ 21–22 mΩ at 20 °C, ≈ 28.6 mΩ at 100 °C (calculated) |
-| Rac / Rdc (HQDAG1 gap) | ≈ 2 |
-| Current, natural cooling | ≈ 9 A rms (≈ 9.2 A peak) |
-| Peak flux at that current | ≈ 29 mT (core loss ≈ 0.1 W) |
+| Rac / Rdc (HQDAG1 gap) | TBD – from FEA |
+| Current, natural cooling | TBD – depends on Rac from FEA |
+| Peak flux | B ≈ μ0·N·Ipk / 1.6 mm ≈ 3.1 mT per A peak (N = 4) |
 
 Width check: 21.7 − 1.0 (collar / clearance) − 3 × 0.5 = 19.2 mm → 4 × 4.8 mm.
 
@@ -51,7 +51,7 @@ The winding is only ~20–30 mΩ, so a normal 2-wire ohmmeter is not accurate en
 
 ### Equipment (in order of preference)
 1. **LCR meter with Kelvin clips** – DCR mode if available, otherwise the lowest test frequency (20–100 Hz; reactance ≈ 4 mΩ at 100 Hz). Do open/short compensation first.
-2. **Small bench supply (e.g. 30–35 V / 5 A) + Fluke multimeter** – e.g. the FabLab TEKLAB electronics workstations.
+2. **Small bench supply (e.g. 30–35 V / 5 A) + Fluke multimeter** – available in the Power Electronics and Electromechanics lab.
 3. **ITECH IT6012C-800-50** – works, but its 10 mV voltage readback is too coarse and its current readback offset is ~50 mA. Use it only as the current source, with an external DMM for the voltage. Set voltage ≈ 2 V and OVP ≈ 5 V *before* connecting – it is an 800 V supply.
 
 ### Procedure (supply + DMM)
