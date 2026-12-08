@@ -1,7 +1,11 @@
 # Planar inductor assembly – 3D view
 
+**Live 3D viewer: https://viswashhh.github.io/PlanarInductor3D/**
+
+(Clicking `index.html` on GitHub only shows its source code – use the link above to see the 3D view.)
+
 Interactive 3D exploded view of a planar inductor test setup for 50 kHz DAB-type (square-wave) excitation.
-Open `index.html` in a browser (or enable GitHub Pages) – drag to rotate, scroll to zoom, slider to explode.
+In the viewer: drag to rotate, scroll to zoom, slider to explode.
 
 ## Core
 - E64/10/50 + PLT64/50/5, PC95 ferrite
