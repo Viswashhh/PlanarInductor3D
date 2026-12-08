@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planar Inductor Assembly</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1f1f1e;--muted:#5f5e5a;--line:#d3d1c7}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--fg:#ececea;--muted:#b4b2a9;--line:#444441}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;font-weight:500;margin:4px 0 4px}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.ctrl input[type=range]{flex:1;min-width:160px}
+#v{width:100%;height:min(70vh,560px);border:1px solid var(--line);border-radius:12px;cursor:grab;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:10px 0 18px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px}
+table{border-collapse:collapse;font-size:14px;width:100%;max-width:640px}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Planar inductor assembly</h1>
+<p class="sub">E64/10/50 + PLT64/50/5 (PC95), distributed yoke gaps, single-layer 4-turn PCB winding, printed spacer frames. Drag to rotate, scroll to zoom.</p>
+<div class="ctrl">
+<label for="ex">Explode</label>
+<input type="range" id="ex" min="0" max="100" step="1" value="70">
+<label><input type="checkbox" id="showE" checked> E core</label>
+<label><input type="checkbox" id="showL" checked> Plate</label>
+</div>
+<div id="v"></div>
+<div class="legend">
+<span><span class="sw" style="background:#5DCAA5"></span>Ferrite (E64, PLT64)</span>
+<span><span class="sw" style="background:#EF9F27"></span>Yoke gaps (10 × 0.32 mm)</span>
+<span><span class="sw" style="background:#AFA9EC"></span>Printed frames (ASA)</span>
+<span><span class="sw" style="background:#97C459"></span>PCB (FR4 1.5 mm)</span>
+<span><span class="sw" style="background:#D85A30"></span>Copper spiral, 4 turns</span>
+</div>
+<table>
+<tr><td>Turns</td><td>4 (single layer spiral)</td></tr>
+<tr><td>Copper</td><td>4 oz (140 µm)</td></tr>
+<tr><td>Track width / spacing</td><td>4.8 mm / 0.5 mm</td></tr>
+<tr><td>Inductance (est.)</td><td>≈ 7 µH (verify in FEA)</td></tr>
+<tr><td>Current, natural cooling</td><td>≈ 10 A rms (≈ 11 A peak)</td></tr>
+<tr><td>Keep-away to yoke gaps</td><td>0.5 mm (top frame thickness)</td></tr>
+<tr><td>Frequency</td><td>50 kHz, DAB-type square-wave excitation</td></tr>
+</table>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const el=document.getElementById('v');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(window.devicePixelRatio||1);el.appendChild(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,3000);
+S.add(new THREE.AmbientLight(0xffffff,0.65));
+const d1=new THREE.DirectionalLight(0xffffff,0.55);d1.position.set(80,150,120);S.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.25);d2.position.set(-100,60,-80);S.add(d2);
+const em=new THREE.LineBasicMaterial({color:0x2c2c2a,transparent:true,opacity:0.3});
+function box(g,sx,sy,sz,x,y,z,c){const geo=new THREE.BoxGeometry(sx,sy,sz);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),em);e.position.copy(m.position);g.add(e);}
+function frame(g,ox,oz,hx,hz,yc,th,c){box(g,ox-hx,th,2*oz,-(ox+hx)/2,yc,0,c);box(g,ox-hx,th,2*oz,(ox+hx)/2,yc,0,c);box(g,2*hx,th,oz-hz,0,yc,(oz+hz)/2,c);box(g,2*hx,th,oz-hz,0,yc,-(oz+hz)/2,c);}
+const gE=new THREE.Group(),gT=new THREE.Group(),gP=new THREE.Group(),gB=new THREE.Group(),gL=new THREE.Group();
+[gE,gT,gP,gB,gL].forEach(g=>S.add(g));
+const fe=0x5DCAA5,pr=0xAFA9EC,pc=0x97C459,cu=0xD85A30,am=0xEF9F27;
+// E64 core (legs down): yoke 10.2..15.3 mm, legs 5.1..10.2 mm
+box(gE,64,5.1,50.8,0,12.75,0,fe);
+box(gE,5.2,5.1,50.8,-29.4,7.65,0,fe);box(gE,5.2,5.1,50.8,29.4,7.65,0,fe);box(gE,10.2,5.1,50.8,0,7.65,0,fe);
+[6.2,11.05,15.9,20.75,25.6,38.08,42.93,47.78,52.63,57.48].forEach(gx=>box(gE,0.5,5.2,50.9,gx+0.16-32,12.75,0,am));
+// PLT64 plate
+box(gL,64,5.1,50.8,0,2.55,0,fe);
+// Bottom frame: base 2.96 mm + collar 1.0 x 1.64 mm
+frame(gB,26.7,47.4,5.2,25.5,6.58,2.96,pr);frame(gB,6.2,26.5,5.2,25.5,8.88,1.64,0x7F77DD);
+// PCB 1.5 mm with slot, 4-turn rectangular spiral (track 4.8, gap 0.5)
+frame(gP,26.7,47.4,6.3,26.6,8.81,1.5,pc);
+(function(){const w=4.8,p=5.3,t=0.3,y=9.72,a0=5.1+1.0+w/2,b0=25.4+1.0+w/2;
+ const A=i=>a0+p*i,B=i=>b0+p*i;
+ const pts=[[A(0),-(B(0)-p)]];
+ for(let i=0;i<4;i++){pts.push([A(i),B(i)],[-A(i),B(i)],[-A(i),-B(i)]);pts.push(i<3?[A(i+1),-B(i)]:[0,-B(i)]);}
+ pts.push([0,-B(3)-12]);
+ for(let k=0;k<pts.length-1;k++){const [x1,z1]=pts[k],[x2,z2]=pts[k+1];
+  const sx=Math.abs(x2-x1)+w,sz=Math.abs(z2-z1)+w;box(gP,sx,t,sz,(x1+x2)/2,y,(z1+z2)/2,cu);}
+ box(gP,w+1.2,t+0.1,w+1.2,A(0),y,-(B(0)-p),0xBA7517);
+ box(gP,10,1.5,12,0,8.81,-53.4,pc);
+})();
+// Top frame 0.5 mm (keep-away)
+frame(gT,26.7,47.4,5.2,25.5,9.95,0.5,pr);
+let th=0.75,ph=1.05,r=240;const tg=new THREE.Vector3(0,10,0);
+function size(){const W=el.clientWidth,H=el.clientHeight;R.setSize(W,H);C.aspect=W/H;C.updateProjectionMatrix();}
+function draw(){const t=+document.getElementById('ex').value/100;
+ gL.position.y=-16*t;gB.position.y=-8*t;gT.position.y=8*t;gE.position.y=22*t;
+ gE.visible=document.getElementById('showE').checked;gL.visible=document.getElementById('showL').checked;
+ C.position.set(tg.x+r*Math.sin(ph)*Math.sin(th),tg.y+r*Math.cos(ph),tg.z+r*Math.sin(ph)*Math.cos(th));C.lookAt(tg);R.render(S,C);}
+let dr=false,px=0,py=0;
+el.addEventListener('pointerdown',e=>{dr=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing';});
+el.addEventListener('pointermove',e=>{if(!dr)return;th-=(e.clientX-px)*0.01;ph=Math.min(2.9,Math.max(0.15,ph-(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;draw();});
+el.addEventListener('pointerup',()=>{dr=false;el.style.cursor='grab';});
+el.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(600,Math.max(80,r*(e.deltaY>0?1.08:0.93)));draw();},{passive:false});
+['ex','showE','showL'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+window.addEventListener('resize',()=>{size();draw();});
+size();draw();
+</script>
+</body>
+</html>
