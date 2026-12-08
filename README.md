@@ -25,6 +25,8 @@ Build a **test bench that mimics DAB operation** for this prototype and use it t
 - Inductor stress (current, flux, fringing) depends only on N·I, i.e. on Vdc·φ/f – the DC voltage only scales the apparent power. The bench therefore starts at moderate voltage (**200 V, 50 kHz**) with φ large enough (≥ ~10°) to avoid dead-time/gate-timing errors.
 - The B-Box controller sets frequency, duty and φ; v_L and i_L are measured with deskewed probes, cross-checked by temperature rise.
 
+See [EQUIPMENT.md](EQUIPMENT.md) for the lab equipment available for this test, sorted by preference.
+
 ## Core
 - E64/10/50 + PLT64/50/5, PC95 ferrite
 - Ae ≈ 518 mm² (10.2 × 50.8 mm centre leg)
