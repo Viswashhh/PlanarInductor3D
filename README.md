@@ -1,11 +1,29 @@
-# Planar inductor assembly – 3D view
+# HQDAG1 planar inductor – AC test bench
 
 **Live 3D viewer: https://viswashhh.github.io/PlanarInductor3D/**
 
-(Clicking `index.html` on GitHub only shows its source code – use the link above to see the 3D view.)
+(Clicking `index.html` on GitHub only shows its source code – use the link above to see the 3D view. In the viewer: drag to rotate, scroll to zoom, slider to explode.)
 
-Interactive 3D exploded view of a planar inductor test setup for 50 kHz DAB-type (square-wave) excitation.
-In the viewer: drag to rotate, scroll to zoom, slider to explode.
+## Why this project
+The prototype inductor uses the **HQDAG1 air-gap setting**: instead of one gap in the centre leg, the gap is distributed over the E-core yoke as 10 small gaps (5 per flux path). The aim of a distributed gap is to reduce fringing fields near the winding and therefore the extra AC copper loss they cause.
+
+To evaluate this properly, the inductor must be tested the way it will actually be used – **as an AC inductor, not a DC inductor**:
+- In a **dual active bridge (DAB)** converter the inductor sees square-wave voltage, a trapezoidal current with **full flux swing** (±B every period) and **almost no DC bias**.
+- The same conditions apply to **resonant converters (LLC, CLLC, series-resonant)** and similar topologies, so the results are expected to carry over to those use cases too.
+- A conventional DC-biased inductor test (e.g. buck/boost with small ripple) would mostly measure DC copper loss and would not show fringing-driven AC loss in realistic proportion.
+
+## Goal
+Build a **test bench that mimics DAB operation** for this prototype and use it to measure the inductor under real waveforms:
+- winding AC loss (Rac) and total inductor loss at 50 kHz,
+- the effect of fringing from the HQDAG1 gaps on the winding,
+- comparison with FEA results and, later, with other gap configurations.
+
+## Test bench concept
+- **Two imperix PEB8038 SiC half-bridge legs** on a shared DC bus, inductor connected between the two AC midpoints.
+- Both legs run at 50 % duty; leg B is phase-shifted by φ → inductor sees ±Vdc pulses and a trapezoidal current, exactly as in a 1:1 DAB.
+- **Power recirculates** through the shared DC bus, so the **ITECH IT6012C-800-50** supply only provides the losses (tens of watts), while the inductor sees DAB-like circulating power.
+- Inductor stress (current, flux, fringing) depends only on N·I, i.e. on Vdc·φ/f – the DC voltage only scales the apparent power. The bench therefore starts at moderate voltage (**200 V, 50 kHz**) with φ large enough (≥ ~10°) to avoid dead-time/gate-timing errors.
+- The B-Box controller sets frequency, duty and φ; v_L and i_L are measured with deskewed probes, cross-checked by temperature rise.
 
 ## Core
 - E64/10/50 + PLT64/50/5, PC95 ferrite
