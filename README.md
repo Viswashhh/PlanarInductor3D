@@ -21,8 +21,10 @@ In the viewer: drag to rotate, scroll to zoom, slider to explode.
 | Track width | 4.8 mm |
 | Turn-to-turn spacing | 0.5 mm |
 | Inductance (est.) | ≈ 7 µH (AL ≈ 0.45 µH/N², verify in FEA) |
-| Current, natural cooling | ≈ 10 A rms (≈ 11 A peak) |
-| Peak flux at that current | ≈ 35 mT (core loss < 0.2 W) |
+| Rdc (4 turns) | ≈ 21–22 mΩ at 20 °C, ≈ 28.6 mΩ at 100 °C (calculated) |
+| Rac / Rdc (HQDAG1 gap) | ≈ 2 |
+| Current, natural cooling | ≈ 9 A rms (≈ 9.2 A peak) |
+| Peak flux at that current | ≈ 29 mT (core loss ≈ 0.1 W) |
 
 Width check: 21.7 − 1.0 (collar / clearance) − 3 × 0.5 = 19.2 mm → 4 × 4.8 mm.
 
@@ -42,3 +44,30 @@ PCB: 1.5 mm FR4, slot ≈ 12.6 × 53.2 mm to slide over the collar.
 5. PLT64 plate, clamp, flip
 
 Kapton tape on the outer legs; copper side faces the yoke so the top frame alone sets the gap distance.
+
+## Rdc measurement (4-wire / Kelvin method)
+
+The winding is only ~20–30 mΩ, so a normal 2-wire ohmmeter is not accurate enough (lead and contact resistance are of the same size). Use a separate current loop and voltage sense.
+
+### Equipment (in order of preference)
+1. **LCR meter with Kelvin clips** – DCR mode if available, otherwise the lowest test frequency (20–100 Hz; reactance ≈ 4 mΩ at 100 Hz). Do open/short compensation first.
+2. **Small bench supply (e.g. 30–35 V / 5 A) + Fluke multimeter** – e.g. the FabLab TEKLAB electronics workstations.
+3. **ITECH IT6012C-800-50** – works, but its 10 mV voltage readback is too coarse and its current readback offset is ~50 mA. Use it only as the current source, with an external DMM for the voltage. Set voltage ≈ 2 V and OVP ≈ 5 V *before* connecting – it is an 800 V supply.
+
+### Procedure (supply + DMM)
+1. Supply output off. Set voltage to ~1–2 V and current limit to ~3–5 A (ITECH: up to 10 A for better accuracy).
+2. Connect the supply to the winding terminals with thick leads (current loop).
+3. Optional: second DMM in series on the 10 A range for an accurate current reading.
+4. Output on – the supply runs in constant-current (CC) mode; the winding is a near-short, which is normal and safe.
+5. Measure the voltage directly on the copper pads at both ends of the winding, *inside* the current connections. Expect ≈ 110 mV at 5 A.
+6. Rdc = V / I. Reverse the current and average both readings (removes thermoelectric offsets).
+7. Keep it short so the winding does not self-heat. Record the copper temperature and correct: R(T) = R(T₀)·[1 + 0.00393·(T − T₀)].
+8. Output off before disconnecting.
+
+### Where each quantity is measured
+| Quantity | Method |
+|---|---|
+| Rdc | 4-wire DC (above) or LCR DCR mode |
+| L / effective gap | LCR meter at 50 kHz |
+| Rac and total loss (real waveform) | DAB test bench: v_L·i_L with deskewed probes, cross-checked by temperature rise |
+| Rac vs frequency (trend only) | Impedance analyser sweep (high Q → poor absolute accuracy) |
