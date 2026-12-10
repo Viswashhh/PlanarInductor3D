@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planar Inductor Assembly</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1f1f1e;--muted:#5f5e5a;--line:#d3d1c7}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--fg:#ececea;--muted:#b4b2a9;--line:#444441}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;font-weight:500;margin:4px 0 4px}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.ctrl input[type=range]{flex:1;min-width:160px}
+#v{width:100%;height:min(70vh,560px);border:1px solid var(--line);border-radius:12px;cursor:grab;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:10px 0 18px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px}
+table{border-collapse:collapse;font-size:14px;width:100%;max-width:640px}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>HQDAG1 planar inductor – AC test bench prototype</h1>
+<p class="sub">Prototype inductor with the HQDAG1 distributed yoke gap (E64/10/50 + PLT64/50/5, PC95), to be tested under DAB-like square-wave excitation: full flux swing, near-zero DC bias – as in DAB and resonant converters. PCB and printed parts are drawn from the same geometry as the ProtoMat Gerbers. Drag to rotate, scroll to zoom. <a href="https://github.com/Viswashhh/PlanarInductor3D" style="color:inherit">Project details</a></p>
+<div class="ctrl">
+<label for="ex">Explode</label>
+<input type="range" id="ex" min="0" max="100" step="1" value="70">
+<label><input type="checkbox" id="showE" checked> E core</label>
+<label><input type="checkbox" id="showT" checked> Top frame</label>
+<label><input type="checkbox" id="showL" checked> Plate</label>
+</div>
+<div id="v"></div>
+<div class="legend">
+<span><span class="sw" style="background:#5DCAA5"></span>Ferrite (E64, PLT64)</span>
+<span><span class="sw" style="background:#EF9F27"></span>Yoke gaps (10 × 0.32 mm)</span>
+<span><span class="sw" style="background:#AFA9EC"></span>Printed frames (ASA)</span>
+<span><span class="sw" style="background:#97C459"></span>PCB (FR4 1.6 mm)</span>
+<span><span class="sw" style="background:#D85A30"></span>Copper spiral, 4 turns (1 oz)</span>
+<span><span class="sw" style="background:#185FA5"></span>Jumper wire (back side)</span>
+</div>
+<table>
+<tr><td>Turns</td><td>4, single-layer spiral (4 conductors per window)</td></tr>
+<tr><td>Copper</td><td>1 oz (35 µm) on 1.6 mm FR4</td></tr>
+<tr><td>Track width / spacing</td><td>4.6 mm / 0.5 mm, rounded corners</td></tr>
+<tr><td>Inductance (est.)</td><td>≈ 7 µH (verify in FEA)</td></tr>
+<tr><td>Rdc (calculated)</td><td>≈ 84 mΩ at 20 °C</td></tr>
+<tr><td>Rac/Rdc, current rating</td><td>TBD – from FEA</td></tr>
+<tr><td>Keep-away to yoke gaps</td><td>0.5 mm (top frame thickness)</td></tr>
+<tr><td>Terminals</td><td>IN / OUT pads side by side at the front, M4 holes; inner end via back-side jumper</td></tr>
+<tr><td>Frequency</td><td>50 kHz, DAB-type square-wave excitation</td></tr>
+</table>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D=/*DATA*/;
+const el=document.getElementById('v');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(window.devicePixelRatio||1);el.appendChild(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,3000);
+S.add(new THREE.AmbientLight(0xffffff,0.65));
+const d1=new THREE.DirectionalLight(0xffffff,0.55);d1.position.set(80,150,120);S.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.25);d2.position.set(-100,60,-80);S.add(d2);
+const em=new THREE.LineBasicMaterial({color:0x2c2c2a,transparent:true,opacity:0.3});
+function box(g,sx,sy,sz,x,y,z,c){const geo=new THREE.BoxGeometry(sx,sy,sz);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),em);e.position.copy(m.position);g.add(e);}
+// 2D polygons (PCB coordinates, front = +y) extruded upward; PCB y maps to viewer -z
+function slab(g,polys,y0,th,c){polys.forEach(rings=>{
+  const sh=new THREE.Shape(rings[0].map(p=>new THREE.Vector2(p[0],p[1])));
+  rings.slice(1).forEach(h=>sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1])))));
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:th,bevelEnabled:false,curveSegments:1});
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.rotation.x=-Math.PI/2;m.position.y=y0;g.add(m);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,35),em);e.rotation.x=-Math.PI/2;e.position.y=y0;g.add(e);});}
+const gE=new THREE.Group(),gT=new THREE.Group(),gP=new THREE.Group(),gB=new THREE.Group(),gL=new THREE.Group();
+[gE,gT,gP,gB,gL].forEach(g=>S.add(g));
+const fe=0x5DCAA5,pr=0xAFA9EC,pc=0x97C459,cu=0xD85A30,am=0xEF9F27;
+// Stack (mm): plate 0-5.1 | bottom frame 5.1-8.065 (+collar to 9.7) | PCB 8.065-9.665 + Cu | top frame 9.7-10.2 | E core 10.2-15.3 (legs down to 5.1)
+box(gE,64,5.1,50.8,0,12.75,0,fe);
+box(gE,5.2,5.1,50.8,-29.4,7.65,0,fe);box(gE,5.2,5.1,50.8,29.4,7.65,0,fe);box(gE,10.2,5.1,50.8,0,7.65,0,fe);
+[6.2,11.05,15.9,20.75,25.6,38.08,42.93,47.78,52.63,57.48].forEach(gx=>box(gE,0.32,5.2,50.9,gx+0.16-32,12.75,0,am));
+box(gL,64,5.1,50.8,0,2.55,0,fe);
+slab(gB,D.bot_lo,5.1,1.465,pr);slab(gB,D.bot_hi,6.565,1.5,pr);slab(gB,D.collar,8.065,1.635,0x7F77DD);
+slab(gP,D.board,8.065,1.6,pc);slab(gP,D.copper,9.665,0.085,cu);
+(function(){const [x,y0,y1]=D.jumper,r=0.65,yc=7.3,mat=new THREE.MeshLambertMaterial({color:0x185FA5});
+  const run=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y1-y0,16),mat);run.rotation.x=Math.PI/2;run.position.set(x,yc,-(y0+y1)/2);gP.add(run);
+  [y0,y1].forEach(y=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,9.9-yc,16),mat);s.position.set(x,(yc+9.9)/2,-y);gP.add(s);});})();
+slab(gT,D.top,9.7,0.5,pr);
+let th=0.75,ph=1.05,r=190;const tg=new THREE.Vector3(0,10,-6);
+function size(){const W=el.clientWidth,H=el.clientHeight;R.setSize(W,H);C.aspect=W/H;C.updateProjectionMatrix();}
+function draw(){const t=+document.getElementById('ex').value/100;
+ gL.position.y=-16*t;gB.position.y=-8*t;gT.position.y=8*t;gE.position.y=22*t;
+ gE.visible=document.getElementById('showE').checked;gT.visible=document.getElementById('showT').checked;gL.visible=document.getElementById('showL').checked;
+ C.position.set(tg.x+r*Math.sin(ph)*Math.sin(th),tg.y+r*Math.cos(ph),tg.z+r*Math.sin(ph)*Math.cos(th));C.lookAt(tg);R.render(S,C);}
+let dr=false,px=0,py=0;
+el.addEventListener('pointerdown',e=>{dr=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing';});
+el.addEventListener('pointermove',e=>{if(!dr)return;th-=(e.clientX-px)*0.01;ph=Math.min(2.9,Math.max(0.15,ph-(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;draw();});
+el.addEventListener('pointerup',()=>{dr=false;el.style.cursor='grab';});
+el.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(600,Math.max(80,r*(e.deltaY>0?1.08:0.93)));draw();},{passive:false});
+['ex','showE','showT','showL'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+window.addEventListener('resize',()=>{size();draw();});
+size();draw();
+</script>
+</body>
+</html>
