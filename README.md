@@ -56,6 +56,26 @@ Width check: 21.7 − 1.0 (collar / clearance) − 3 × 0.5 = 19.2 mm → 4 × 4
 
 PCB: 1.5 mm FR4, slot ≈ 12.6 × 53.2 mm to slide over the collar.
 
+## PCB winding (ProtoMat files)
+Folder [`pcb/`](pcb/) – single-layer spiral for milling on the lab ProtoMat (1.6 mm FR4, 1 oz / 35 µm copper):
+- `HQDAG1_spiral_4T-F_Cu.gtl` – trace layer
+- `HQDAG1_spiral_4T-Edge_Cuts.gm1` – board outline incl. centre-leg slot and holes (2 × 1.5 mm jumper, 2 × 4.3 mm M4)
+- `HQDAG1_spiral_4T_ProtoMat.zip` – both files together
+- `HQDAG1_spiral_4T_preview.png` – top view with core and yoke gaps
+
+![PCB preview](pcb/HQDAG1_spiral_4T_preview.png)
+
+| Item | Value |
+|---|---|
+| Turns | 4 (exactly 4 conductors per window), single layer |
+| Track / gap | 4.6 mm / 0.5 mm, all corners rounded, concentric corner arcs |
+| Copper | 1 oz (35 µm) → Rdc ≈ 84 mΩ at 20 °C (calculated) |
+| Board | 53.4 × 113 mm incl. terminal tab; slot 12.6 × 53.2 mm, R1.0 corners |
+| Terminals | IN / OUT pads side by side at x = ±5.5 mm, M4 holes at the front |
+| Inner end | insulated jumper wire on the back side (x = −4.0 mm) to the IN pad |
+
+Printed-part changes for this board: bottom-frame base ≈ 2.97 mm, collar 1.64 mm high with outside corners rounded ≥ 1.1 mm, groove ≈ 2 × 1.5 mm at x = −4.0 mm for the jumper, top-frame notch over the inner jumper pad.
+
 ## Assembly (upside down)
 1. E core legs-up
 2. Top frame (against yoke)
