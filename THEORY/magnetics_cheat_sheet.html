@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetics Design Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+@page{size:420mm 297mm;margin:0}
+html,body{margin:0;background:#E6EBEC}
+.sheet{width:1587px;height:1123px;margin:24px auto;box-shadow:0 1px 4px rgba(0,0,0,.15);overflow:hidden}
+@media print{html,body{background:#FFFFFF}.sheet{margin:0;box-shadow:none;break-after:page}}
+a{color:#0F5C6E}
+.pg1 .p{display:flex;flex-direction:column;gap:4px}
+.pg1 .h{margin:0;font-size:15px;font-weight:700;color:#0F5C6E;letter-spacing:.02em;text-transform:uppercase;border-bottom:1.5px solid #0F5C6E;padding-bottom:3px;display:flex;justify-content:space-between}
+.pg1 .h span{font-weight:500;color:#5A6B70;text-transform:none;letter-spacing:0;font-size:12px}
+.pg1 .eq{font-family:'IBM Plex Mono',monospace;font-size:13.5px;background:#EEF4F5;border-radius:3px;padding:2px 6px 2px 8px;color:#111;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pg1 .tg{font-family:Inter,sans-serif;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:1px 4px;white-space:nowrap;flex:none}
+.pg1 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 1px}
+.pg1 .fr>span{padding:0 2px}
+.pg1 .fr>span:first-child{border-bottom:1px solid #111}
+.pg1 .fr.s{font-size:.82em}
+.pg1 .L{background:#0F5C6E;color:#FFFFFF}
+.pg1 .M{border:1px solid #0F5C6E;color:#0F5C6E;background:#FFFFFF}
+.pg1 .E{border:1px dashed #8A3B05;color:#8A3B05;background:#FFFFFF}
+.pg1 .n{margin:0;font-size:13px;line-height:1.3;color:#333}
+.pg1 .t.w td:last-child{white-space:nowrap}
+.pg1 .r{color:#0F5C6E;font-weight:600}
+.pg1 table.t,.pg1 table.s{border-collapse:collapse;font-size:13px;width:100%}
+.pg1 .t th{text-align:left;font-weight:600;color:#0F5C6E;border-bottom:1px solid #0F5C6E;padding:2px 4px}
+.pg1 .t td{border-bottom:1px solid #C9D6D9;padding:2px 4px;font-family:'IBM Plex Mono',monospace}
+.pg1 .t td:first-child{font-family:Inter,sans-serif;font-weight:500}
+.pg1 .s td{border-bottom:1px solid #DCE5E7;padding:1px 4px;vertical-align:top;line-height:1.28}
+.pg1 .s td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:500;white-space:nowrap;color:#0A3F4C}
+.pg1 .s td:last-child{color:#555;white-space:nowrap;text-align:right}
+.pg1 ol.c,.pg1 ol.f{margin:0;padding-left:20px;font-size:13.5px;line-height:1.38;color:#222}
+.pg2 .p{display:flex;flex-direction:column;gap:5px}
+.pg2 .h{margin:0;font-size:15px;font-weight:700;color:#0F5C6E;letter-spacing:.02em;text-transform:uppercase;border-bottom:1.5px solid #0F5C6E;padding-bottom:3px;display:flex;justify-content:space-between}
+.pg2 .h span{font-weight:500;color:#5A6B70;text-transform:none;letter-spacing:0;font-size:12px}
+.pg2 .eq{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF4F5;border-radius:3px;padding:3px 6px 3px 8px;color:#111;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pg2 .tg{font-family:Inter,sans-serif;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:1px 4px;white-space:nowrap;flex:none}
+.pg2 .L{background:#0F5C6E;color:#FFFFFF}
+.pg2 .M{border:1px solid #0F5C6E;color:#0F5C6E;background:#FFFFFF}
+.pg2 .E{border:1px dashed #8A3B05;color:#8A3B05;background:#FFFFFF}
+.pg2 .n{margin:0;font-size:13.5px;line-height:1.35;color:#333}
+.pg2 .r{color:#0F5C6E;font-weight:600}
+.pg2 table.t,.pg2 table.s{border-collapse:collapse;font-size:15px;width:100%}
+.pg2 .t th{text-align:left;font-weight:600;color:#0F5C6E;border-bottom:1px solid #0F5C6E;padding:2px 4px}
+.pg2 .t td{border-bottom:1px solid #C9D6D9;padding:2px 4px;font-family:'IBM Plex Mono',monospace}
+.pg2 .t td:first-child{font-family:Inter,sans-serif;font-weight:500}
+.pg2 .s td{border-bottom:1px solid #DCE5E7;padding:3px 4px;vertical-align:top;line-height:1.28}
+.pg2 .s td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:500;white-space:nowrap;color:#0A3F4C}
+.pg2 .s td:last-child{color:#555;white-space:nowrap;text-align:right}
+.pg2 ol.c,.pg2 ol.f{margin:0;padding-left:22px;font-size:15px;line-height:1.38;color:#222}
+</style>
+</head>
+<body>
+<section class="sheet pg1">
+<div style="width:1587px;height:1123px;box-sizing:border-box;padding:32px 40px 26px;background:#FFFFFF;font-family:Inter,sans-serif;color:#111;display:flex;flex-direction:column;gap:11px">
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #111;padding-bottom:7px;gap:24px">
+<h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em">Magnetics design – core equations</h1>
+<div style="display:flex;align-items:center;gap:12px;font-size:12.5px;color:#444;flex-wrap:wrap">
+<span>Inductors &amp; transformers · SI units · <span class="r">[n]</span> = reference</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg L">law</i>physics, exact</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg M">model</i>simplified, linear</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg E">empirical</i>fitted rule</span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px">
+
+<div style="display:flex;flex-direction:column;gap:13px">
+<div class="p">
+<h2 class="h">1 · The two laws <span>[1]</span></h2>
+<div class="eq"><span>v = N·A<sub>e</sub>·<span class="fr"><span>dB</span><span>dt</span></span></span><i class="tg L">law</i></div>
+<div class="eq"><span>ΔB = <span class="fr"><span>1</span><span>N·A<sub>e</sub></span></span>·∫ v dt</span><i class="tg L">law</i></div>
+<p class="n"><b>Faraday</b> (passive sign convention): volt-seconds set the flux. No L, no μ.</p>
+<div class="eq"><span>N·i = H<sub>c</sub>·l<sub>e</sub> + H<sub>g</sub>·l<sub>g</sub></span><i class="tg L">law</i></div>
+<p class="n"><b>Ampère:</b> ampere-turns set the field.</p>
+<div class="eq"><span>B = μ·H ,  μ = μ<sub>0</sub>·μ<sub>r</sub></span><i class="tg M">model</i></div>
+<div class="eq"><span>λ = N·Φ = N·B·A<sub>e</sub> = L·i</span><i class="tg M">model</i></div>
+<p class="n">Linear material below B<sub>sat</sub>, uniform B over A<sub>e</sub>.</p>
+</div>
+<div class="p">
+<h2 class="h">2 · Flux density <span>[1] [2] [6]</span></h2>
+<p class="n">Two different peaks – never mix them:</p>
+<div class="eq"><span>B<sub>ac</sub> = <span class="fr"><span>ΔB</span><span>2</span></span>   (core loss)</span><i class="tg L">law</i></div>
+<div class="eq"><span>B<sub>max</sub> = |B<sub>dc</sub>| + <span class="fr"><span>ΔB</span><span>2</span></span>   (saturation)</span><i class="tg L">law</i></div>
+<p class="n">Constant V applied for t<sub>on</sub>:</p>
+<div class="eq"><span>ΔB = <span class="fr"><span>V·t<sub>on</sub></span><span>N·A<sub>e</sub></span></span></span><i class="tg L">law</i></div>
+<p class="n">Sine, V<sub>rms</sub>:</p>
+<div class="eq"><span>B<sub>ac</sub> = <span class="fr"><span>V<sub>rms</sub></span><span>4.44·f·N·A<sub>e</sub></span></span></span><i class="tg L">law</i></div>
+<p class="n">Bipolar square ±V, 50 % duty:</p>
+<div class="eq"><span>B<sub>ac</sub> = <span class="fr"><span>V</span><span>4·f·N·A<sub>e</sub></span></span></span><i class="tg L">law</i></div>
+<p class="n">Unipolar, duty D (forward); swing only, needs reset:</p>
+<div class="eq"><span>ΔB = <span class="fr"><span>V·D</span><span>f·N·A<sub>e</sub></span></span></span><i class="tg L">law</i></div>
+<p class="n">DAB inductor, SPS: both bridges square ±V (V = amplitude), phase φ in rad, 0…π:</p>
+<div class="eq"><span>B<sub>ac</sub> = <span class="fr"><span>V·φ</span><span>2π·f·N·A<sub>e</sub></span></span></span><i class="tg L">law</i></div>
+<p class="n">Half-bridge test bed: V = V<sub>dc</sub>/2.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:13px">
+<div class="p">
+<h2 class="h">3 · Inductance &amp; energy <span>[1] [3] [7] [9]</span></h2>
+<div class="eq"><span>L = A<sub>L</sub>·N²</span><i class="tg M">model</i></div>
+<div class="eq"><span>L = <span class="fr"><span>μ<sub>0</sub>·μ<sub>e</sub>·N²·A<sub>e</sub></span><span>l<sub>e</sub></span></span></span><i class="tg M">model</i></div>
+<p class="n">With air gap, F = fringing factor:</p>
+<div class="eq"><span>L = <span class="fr"><span>μ<sub>0</sub>·N²·A<sub>e</sub></span><span><span class="fr s"><span>l<sub>e</sub></span><span>μ<sub>r</sub></span></span> + <span class="fr s"><span>l<sub>g</sub></span><span>F</span></span></span></span></span><i class="tg M">model</i></div>
+<div class="eq"><span>B<sub>core</sub> = <span class="fr"><span>μ<sub>0</sub>·N·i</span><span><span class="fr s"><span>l<sub>e</sub></span><span>μ<sub>r</sub></span></span> + <span class="fr s"><span>l<sub>g</sub></span><span>F</span></span></span></span> = <span class="fr"><span>L·i</span><span>N·A<sub>e</sub></span></span></span><i class="tg M">model</i></div>
+<div class="eq"><span>F ≈ (1 + <span class="fr"><span>l<sub>g</sub></span><span>D<sub>cp</sub></span></span>)²</span><i class="tg E">empirical</i></div>
+<p class="n">D<sub>cp</sub> = centre-leg width. F enlarges only the gap’s effective area; its effect depends on geometry (≈ 30 % in TI’s ETD34 example [9]). Confirm by FEA or measurement.</p>
+<div class="eq"><span>W = <span class="fr"><span>1</span><span>2</span></span>·L·I² = ∫ <span class="fr"><span>B²</span><span>2μ</span></span> dV</span><i class="tg M">model</i></div>
+<p class="n">μ = local value (core or gap). Energy sits mostly in the gap.</p>
+</div>
+<div class="p">
+<h2 class="h">4 · Checks <span>[1] [2]</span></h2>
+<p class="n"><b>Volt-second balance</b> (else flux walks to saturation):</p>
+<div class="eq"><span>∮ v dt = 0</span><i class="tg L">law</i></div>
+<p class="n"><b>Saturation</b>, hottest core temperature, with margin:</p>
+<div class="eq"><span>|B<sub>dc</sub>| + <span class="fr"><span>ΔB</span><span>2</span></span> ≤ B<sub>lim</sub> &lt; B<sub>sat</sub>(T<sub>core</sub>)</span><i class="tg L">law</i></div>
+<p class="n"><b>Minimum turns</b> (I<sub>pk</sub> = absolute peak current):</p>
+<div class="eq"><span>N ≥ <span class="fr"><span>L·I<sub>pk</sub></span><span>B<sub>lim</sub>·A<sub>e</sub></span></span></span><i class="tg M">model</i></div>
+</div>
+<div class="p">
+<h2 class="h">5 · Scaling <span>derived from 1–3</span></h2>
+<p class="n">Voltage-driven (V, f, duty fixed); all else unchanged:</p>
+<table class="t">
+<thead><tr><th>Change</th><th>L</th><th>B<sub>ac</sub></th><th>I<sub>pk</sub></th></tr></thead>
+<tbody>
+<tr><td>N × 2</td><td>× 4</td><td>× ½</td><td>× ¼</td></tr>
+<tr><td>f × 2</td><td>same</td><td>× ½</td><td>× ½</td></tr>
+<tr><td>V × 2</td><td>same</td><td>× 2</td><td>× 2</td></tr>
+<tr><td>A<sub>e</sub> × 2</td><td>× 2</td><td>× ½</td><td>× ½</td></tr>
+<tr><td>Bigger gap</td><td>lower</td><td>same</td><td>higher</td></tr>
+</tbody>
+</table>
+<p class="n"><b>Current-driven</b> (I fixed): N × 2 → L × 4, B × 2.</p>
+<p class="n">Core loss ∝ B<sub>ac</sub><sup>β</sup>: halving B<sub>ac</sub> cuts it to about ⅙ (β ≈ 2.6).</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:13px">
+<div class="p">
+<h2 class="h">6 · Core loss <span>[2] [4] [8]</span></h2>
+<p class="n"><b>Sine, no DC bias</b> (Steinmetz). k, α, β depend on material and temperature. DC bias can change loss significantly: use bias-characterized material data.</p>
+<div class="eq"><span>P<sub>v</sub> = k·f<sup>α</sup>·B<sub>ac</sub><sup>β</sup></span><i class="tg E">empirical</i></div>
+<div class="eq"><span>P<sub>core</sub> = P<sub>v</sub>·V<sub>e</sub></span><i class="tg M">model</i></div>
+<p class="n"><b>Non-sine</b> (iGSE):</p>
+<div class="eq"><span>P<sub>v</sub> = <span class="fr"><span>1</span><span>T</span></span>·∫<sub>0</sub><sup>T</sup> k<sub>i</sub>·|<span class="fr"><span>dB</span><span>dt</span></span>|<sup>α</sup>·ΔB<sup>β−α</sup> dt</span><i class="tg E">empirical</i></div>
+<div class="eq"><span>k<sub>i</sub> = <span class="fr"><span>k</span><span>(2π)<sup>α−1</sup>·2<sup>β−α</sup>·∫<sub>0</sub><sup>2π</sup>|cos θ|<sup>α</sup> dθ</span></span></span><i class="tg E">empirical</i></div>
+</div>
+<div class="p">
+<h2 class="h">7 · Copper loss <span>[3] [5]</span></h2>
+<div class="eq"><span>R<sub>dc</sub> = <span class="fr"><span>ρ·N·MLT</span><span>A<sub>w</sub></span></span></span><i class="tg M">model</i></div>
+<div class="eq"><span>ρ(T) = ρ<sub>20</sub>·[1 + 0.00393·(T − 20)]</span><i class="tg E">empirical</i></div>
+<div class="eq"><span>P<sub>cu</sub> = Σ<sub>n≥0</sub> I<sub>n,rms</sub>²·R<sub>ac,n</sub></span><i class="tg M">model</i></div>
+<p class="n">n = harmonic index; R<sub>ac,n</sub> at frequency n·f; n = 0 is DC with R<sub>dc</sub>.</p>
+<div class="eq"><span>δ = √<span style="border-top:1px solid #111;padding-top:1px"><span class="fr"><span>ρ</span><span>π·f·μ<sub>0</sub></span></span></span> ≈ <span class="fr"><span>66</span><span>√f</span></span> mm</span><i class="tg M">model</i></div>
+<p class="n">Cu at 20 °C, f in Hz (≈ 75/√f at 100 °C).</p>
+<p class="n"><b>Conductor size:</b> Litz strand diameter ≲ 2δ (skin effect). Foil or multilayer thickness ≲ δ. Starting points only: proximity effect and winding layout can dominate R<sub>ac</sub> – check with Dowell [5].</p>
+<p class="n"><b>I<sub>rms</sub> of ideal waveforms:</b></p>
+<table class="t w">
+<tbody>
+<tr><td>Sine</td><td><span class="fr"><span>I<sub>pk</sub></span><span>√2</span></span></td></tr>
+<tr><td>Triangle, zero mean</td><td><span class="fr"><span>I<sub>pk</sub></span><span>√3</span></span></td></tr>
+<tr><td>Square ±I</td><td>I</td></tr>
+<tr><td>Pulse, height I, duty D</td><td>I·√D</td></tr>
+<tr><td>DC + triangle ripple</td><td>√(I<sub>dc</sub>² + <span class="fr"><span>ΔI²</span><span>12</span></span>)</td></tr>
+<tr><td>DAB trapezoid*</td><td>I<sub>pk</sub>·√(1 − <span class="fr"><span>2φ</span><span>3π</span></span>)</td></tr>
+</tbody>
+</table>
+<p class="n">*Ideal SPS, equal amplitudes, symmetric, 0 ≤ φ ≤ π; I<sub>pk</sub> = flat top.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:13px">
+<div class="p">
+<h2 class="h">8 · Sizing &amp; heat <span>[1] [2]</span></h2>
+<p class="n">First-pass core size; K<sub>f</sub>, K<sub>u</sub> depend on topology and winding. B<sub>ac</sub> = ΔB/2.</p>
+<div class="eq"><span>Transformer: A<sub>p</sub> = <span class="fr"><span>P<sub>t</sub></span><span>K<sub>f</sub>·K<sub>u</sub>·J·f·B<sub>ac</sub></span></span></span><i class="tg E">empirical</i></div>
+<div class="eq"><span>Inductor: A<sub>p</sub> = <span class="fr"><span>L·I<sub>pk</sub>·I<sub>rms</sub></span><span>K<sub>u</sub>·J·B<sub>max</sub></span></span></span><i class="tg E">empirical</i></div>
+<div class="eq"><span>P<sub>tot</sub> = P<sub>core</sub> + P<sub>cu</sub> + P<sub>other</sub></span><i class="tg L">law</i></div>
+<div class="eq"><span>ΔT ≈ 450·(<span class="fr"><span>P<sub>tot</sub></span><span>A<sub>t</sub></span></span>)<sup>0.826</sup>  °C</span><i class="tg E">empirical</i></div>
+<p class="n">P<sub>other</sub>: gap-fringing, eddy and structural losses. P<sub>tot</sub> in W, A<sub>t</sub> in cm², natural convection.</p>
+<div class="eq"><span>Least P<sub>tot</sub> at P<sub>cu</sub> = <span class="fr"><span>β</span><span>2</span></span>·P<sub>core</sub></span><i class="tg M">model</i></div>
+<p class="n">B<sub>sat</sub>, μ, ρ and P<sub>v</sub> all change with temperature: iterate losses ↔ ΔT.</p>
+</div>
+<div class="p">
+<h2 class="h">9 · Transformer <span>[1] [3]</span></h2>
+<div class="eq"><span><span class="fr"><span>V<sub>1</sub></span><span>V<sub>2</sub></span></span> = <span class="fr"><span>N<sub>1</sub></span><span>N<sub>2</sub></span></span></span><i class="tg M">model</i></div>
+<div class="eq"><span>N<sub>1</sub>·i<sub>1</sub> = N<sub>2</sub>·i<sub>2</sub> + N<sub>1</sub>·i<sub>m</sub></span><i class="tg M">model</i></div>
+<p class="n">Ideal transformer. Dot convention: i<sub>1</sub> into the primary dot, i<sub>2</sub> out of the secondary dot.</p>
+<div class="eq"><span>L<sub>m</sub> = A<sub>L</sub>·N<sub>1</sub>² ;  I<sub>m,pk</sub> = <span class="fr"><span>V</span><span>4·f·L<sub>m</sub></span></span></span><i class="tg M">model</i></div>
+<p class="n">I<sub>m,pk</sub>: bipolar square ±V, 50 % duty, zero-mean i<sub>m</sub>.</p>
+<div class="eq"><span>L<sub>σ</sub> ≈ <span class="fr"><span>μ<sub>0</sub>·N<sub>1</sub>²·MLT</span><span>b<sub>w</sub></span></span>·(c + <span class="fr"><span>a+b</span><span>3</span></span>)</span><i class="tg M">model</i></div>
+<p class="n">Two concentric windings, not interleaved, primary-referred. In a DAB, L<sub>σ</sub> can be the series inductor.</p>
+</div>
+<div class="p">
+<h2 class="h">Quick numbers</h2>
+<p class="n">μ<sub>0</sub> = 4π × 10⁻⁷ H/m · ρ<sub>20</sub>(Cu) = 1.72 × 10⁻⁸ Ω·m · 1 oz Cu = 35 µm</p>
+<p class="n">MnZn ferrite B<sub>sat</sub> ≈ 0.35–0.45 T at 100 °C (check datasheet). Typical B<sub>ac</sub> 0.1–0.3 T, lower at high f (loss-limited).</p>
+<p class="n">δ in Cu at 20 °C: 20 kHz 0.47 mm · 50 kHz 0.30 · 100 kHz 0.21 · 500 kHz 0.093 · 1 MHz 0.066</p>
+</div>
+</div>
+</div>
+
+<div style="border-top:1.5px solid #0F5C6E;padding-top:10px;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap">
+<h2 class="h" style="border-bottom:none;padding-bottom:0">Design check order</h2>
+<ol class="c" style="display:flex;flex-wrap:wrap;gap:4px 30px;padding-left:18px">
+<li>Volt-seconds from the waveform; ∮v dt = 0</li>
+<li>N, A<sub>e</sub>: B<sub>max</sub> ≤ B<sub>lim</sub> &lt; B<sub>sat</sub>(T<sub>core</sub>)</li>
+<li>Target L → gap (with F), or L<sub>m</sub></li>
+<li>Currents: I<sub>rms</sub>, harmonics, DC</li>
+<li>Copper: δ, layers, R<sub>ac</sub></li>
+<li>Losses → ΔT → K<sub>u</sub>; iterate with T</li>
+</ol>
+<span style="margin-left:auto;font-size:12.5px;color:#444">Symbols and references: page 2</span>
+</div>
+</div>
+</section>
+<section class="sheet pg2">
+<div style="width:1587px;height:1123px;box-sizing:border-box;padding:32px 40px 26px;background:#FFFFFF;font-family:Inter,sans-serif;color:#111;display:flex;flex-direction:column;gap:22px">
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #111;padding-bottom:7px;gap:24px">
+<h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em">Magnetics design – symbols &amp; references</h1>
+<div style="display:flex;align-items:center;gap:12px;font-size:13.5px;color:#444;flex-wrap:wrap">
+<span>Page 2 · pk = peak · rms = root mean square</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg L">law</i>physics, exact</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg M">model</i>simplified, linear</span>
+<span style="display:flex;align-items:center;gap:5px"><i class="tg E">empirical</i>fitted rule</span>
+</div>
+</div>
+
+<div class="p">
+<h2 class="h">Symbols <span>meaning · SI unit</span></h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px">
+<table class="s"><tbody>
+<tr><td>v, V</td><td>voltage across the winding</td><td>V</td></tr>
+<tr><td>i, I</td><td>current; I<sub>pk</sub> abs. peak, I<sub>rms</sub>, I<sub>dc</sub> mean</td><td>A</td></tr>
+<tr><td>ΔI, ΔB</td><td>peak-to-peak swing of I, of B</td><td>A, T</td></tr>
+<tr><td>N, N<sub>1</sub>, N<sub>2</sub></td><td>turns; primary, secondary</td><td>–</td></tr>
+<tr><td>A<sub>e</sub>, l<sub>e</sub>, V<sub>e</sub></td><td>effective area, path length, volume [7]</td><td>m², m, m³</td></tr>
+<tr><td>l<sub>g</sub></td><td>total air-gap length</td><td>m</td></tr>
+<tr><td>B<sub>ac</sub>, B<sub>dc</sub></td><td>AC peak (ΔB/2); DC (mean) flux density</td><td>T</td></tr>
+<tr><td>B<sub>max</sub>, B<sub>core</sub></td><td>absolute peak; flux density in the core</td><td>T</td></tr>
+<tr><td>B<sub>sat</sub>(T<sub>core</sub>), B<sub>lim</sub></td><td>saturation at core temperature; design limit</td><td>T</td></tr>
+<tr><td>H, H<sub>c</sub>, H<sub>g</sub></td><td>field strength; in core, in gap</td><td>A/m</td></tr>
+<tr><td>Φ, λ</td><td>flux; flux linkage N·Φ</td><td>Wb</td></tr>
+</tbody></table>
+<table class="s"><tbody>
+<tr><td>μ, μ<sub>0</sub></td><td>absolute permeability; of free space</td><td>H/m</td></tr>
+<tr><td>μ<sub>r</sub>, μ<sub>e</sub></td><td>relative perm.: material; gapped core</td><td>–</td></tr>
+<tr><td>A<sub>L</sub></td><td>inductance factor, datasheet</td><td>H/N²</td></tr>
+<tr><td>F, D<sub>cp</sub></td><td>fringing factor; centre-leg width</td><td>–, m</td></tr>
+<tr><td>L, L<sub>m</sub>, L<sub>σ</sub></td><td>inductance; magnetizing; leakage</td><td>H</td></tr>
+<tr><td>i<sub>m</sub></td><td>magnetizing current</td><td>A</td></tr>
+<tr><td>W</td><td>stored magnetic energy</td><td>J</td></tr>
+<tr><td>f, T</td><td>frequency; period 1/f</td><td>Hz, s</td></tr>
+<tr><td>t<sub>on</sub>, D</td><td>time V is applied; its duty ratio</td><td>s, –</td></tr>
+<tr><td>φ</td><td>phase shift between DAB bridges</td><td>rad</td></tr>
+<tr><td>V<sub>dc</sub></td><td>DC bus voltage</td><td>V</td></tr>
+</tbody></table>
+<table class="s"><tbody>
+<tr><td>k, α, β</td><td>Steinmetz coefficients, from datasheet</td><td>–</td></tr>
+<tr><td>k<sub>i</sub></td><td>iGSE coefficient</td><td>–</td></tr>
+<tr><td>P<sub>v</sub></td><td>core loss per volume</td><td>W/m³</td></tr>
+<tr><td>P<sub>core</sub>, P<sub>cu</sub></td><td>core loss; copper loss</td><td>W</td></tr>
+<tr><td>P<sub>other</sub>, P<sub>tot</sub></td><td>fringing, eddy, structural losses; total</td><td>W</td></tr>
+<tr><td>ρ, ρ<sub>20</sub>, T</td><td>resistivity; Cu at 20 °C; temp.</td><td>Ω·m, °C</td></tr>
+<tr><td>δ</td><td>skin depth</td><td>m</td></tr>
+<tr><td>MLT, A<sub>w</sub></td><td>mean turn length; conductor area</td><td>m, m²</td></tr>
+<tr><td>n</td><td>harmonic index (0 = DC)</td><td>–</td></tr>
+<tr><td>R<sub>dc</sub>, R<sub>ac,n</sub></td><td>DC resistance; AC resistance at n·f</td><td>Ω</td></tr>
+<tr><td>W<sub>a</sub>, A<sub>p</sub></td><td>window area; area product W<sub>a</sub>·A<sub>e</sub></td><td>m², m⁴</td></tr>
+<tr><td>J</td><td>current density</td><td>A/m²</td></tr>
+</tbody></table>
+<table class="s"><tbody>
+<tr><td>K<sub>u</sub></td><td>fill factor: copper / window area</td><td>–</td></tr>
+<tr><td>K<sub>f</sub></td><td>waveform factor: 4.44 sine, 4.0 square</td><td>–</td></tr>
+<tr><td>P<sub>t</sub></td><td>apparent power of all windings</td><td>VA</td></tr>
+<tr><td>A<sub>t</sub></td><td>total outer surface area</td><td>cm²</td></tr>
+<tr><td>ΔT</td><td>temperature rise above ambient</td><td>°C</td></tr>
+<tr><td>a, b</td><td>primary, secondary winding build</td><td>m</td></tr>
+<tr><td>c</td><td>insulation distance between windings</td><td>m</td></tr>
+<tr><td>b<sub>w</sub></td><td>usable winding breadth of window</td><td>m</td></tr>
+</tbody></table>
+</div>
+
+</div>
+
+<div class="p">
+<h2 class="h">References</h2>
+<ol class="f" style="columns:2;column-gap:28px">
+<li>R. W. Erickson, D. Maksimović, <i>Fundamentals of Power Electronics</i>, 3rd ed., Springer, 2020, Part III (Magnetics).</li>
+<li>C. W. T. McLyman, <i>Transformer and Inductor Design Handbook</i>, 4th ed., CRC Press, 2011.</li>
+<li>W. G. Hurley, W. H. Wölfle, <i>Transformers and Inductors for Power Electronics</i>, Wiley, 2013.</li>
+<li>K. Venkatachalam et al., “Accurate prediction of ferrite core loss with nonsinusoidal waveforms using only Steinmetz parameters,” IEEE COMPEL, 2002.</li>
+<li>P. L. Dowell, “Effects of eddy currents in transformer windings,” <i>Proc. IEE</i>, vol. 113, no. 8, 1966.</li>
+<li>M. N. Kheraluwala et al., “Performance characterization of a high-power dual active bridge dc-to-dc converter,” <i>IEEE Trans. Ind. Appl.</i>, vol. 28, no. 6, 1992.</li>
+<li>IEC 60205, <i>Calculation of the effective parameters of magnetic piece parts</i>.</li>
+<li>C. P. Steinmetz, “On the law of hysteresis,” <i>Trans. AIEE</i>, vol. 9, 1892.</li>
+<li>L. H. Dixon, “Magnetics Design 5 – Inductor and Flyback Transformer Design,” TI <i>Magnetics Design Handbook</i>, SLUP127.</li>
+</ol>
+</div>
+</div>
+</section>
+</body>
+</html>
