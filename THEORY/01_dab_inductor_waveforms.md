@@ -5,9 +5,10 @@
 ## The idea in one sentence
 
 A DAB has two bridges, one on each side of a transformer. Each bridge makes a
-square wave. The inductor (the transformer's leakage inductance, or an extra
-series inductor) sits **between** them, so it only feels the **difference**
-between the two square waves.
+square wave, so the transformer windings see square waves. The inductor (the
+transformer's leakage inductance, or an extra series inductor) sits **between**
+the bridges, so it only feels the **difference** between the two square waves.
+That difference is a **stepped** wave, not a square wave.
 
 ```
 Bridge 1 (v1) ──[ L ]── transformer ── Bridge 2 (v2)
@@ -30,6 +31,9 @@ usual case.
 
 ## The waveforms (45° phase shift, equal voltages on both sides)
 
+V is the height of each bridge's square wave. A full-bridge DAB with DC bus
+voltage Vbus makes a square wave of ±Vbus, so V = Vbus.
+
 ![DAB waveforms at 45 degrees](dab_waveforms_45deg.svg)
 
 - **0° to 45°:** the bridges have opposite signs, so vL = +2V. The current rises in a straight line.
@@ -37,15 +41,17 @@ usual case.
 - **180° to 360°:** the same thing repeats with the signs flipped.
 
 The current shape is a **trapezoid**. Power flows from the bridge that leads
-to the bridge that lags. A bigger phase shift gives more power, more current
-and more flux.
+to the bridge that lags. Up to 90°, a bigger phase shift gives more power.
+Past 90° the power falls again, while the current and flux keep rising.
 
-If the two voltages are not equal (v1 ≠ n·v2), the flat parts become gentle
-slopes. The basic idea stays the same.
+If the two voltages are not equal (V1 ≠ n·V2), the steps become ±(V1 + n·V2)
+and ±(V1 − n·V2), so the flat parts of the current become gentle slopes. The
+basic idea stays the same.
 
 ## Flux follows current
 
-Inside an inductor, the magnetic flux density B follows the current:
+Inside an inductor (as long as the core is not saturated), the magnetic flux
+density B follows the current:
 
 ```
 B = L · i / (N · Ae)

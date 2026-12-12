@@ -1,8 +1,8 @@
 # Planar Inductor for a DAB Test Bed
 
 We design planar (PCB-wound) inductors and test them in the lab the way a
-**dual active bridge (DAB)** converter would use them: square-wave voltage,
-full AC flux swing, no DC bias.
+**dual active bridge (DAB)** converter would use them: two square-wave bridges,
+a stepped voltage across the inductor, full AC flux swing and no DC bias.
 
 ## How this repo is organised
 

@@ -11,7 +11,7 @@ The prototype inductor uses the **HQDAG1 air-gap setting**: instead of one gap i
 
 To evaluate this properly, the inductor must be tested the way it will actually be used – **as an AC inductor, not a DC inductor**:
 - In a **dual active bridge (DAB)** converter the inductor sees square-wave voltage, a trapezoidal current with **full flux swing** (±B every period) and **almost no DC bias**.
-- The same conditions apply to **resonant converters (LLC, CLLC, series-resonant)** and similar topologies, so the results are expected to carry over to those use cases too.
+- **Resonant converters (LLC, CLLC, series-resonant)** also have full flux swing and no DC bias, but their current is close to a sine wave. Results from this square-wave test therefore do not transfer directly (core loss and AC winding loss differ).
 - A conventional DC-biased inductor test (e.g. buck/boost with small ripple) would mostly measure DC copper loss and would not show fringing-driven AC loss in realistic proportion.
 
 ## Goal

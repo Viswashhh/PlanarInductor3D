@@ -15,7 +15,7 @@ Source: [TDK ELP 102/20/38 datasheet](https://www.tdk-electronics.tdk.com/inf/80
 | Depth | 37.5 mm |
 | Centre leg width | 14.0 mm |
 | Distance between outer legs (inside) | 86.0 mm |
-| Window width, each side | 36.0 mm |
+| Window width, each side | 36.0 mm (nominal) |
 | Effective area, Ae | 538 mm² |
 | Effective path length, le | 147.6 mm |
 | Effective volume, Ve | 79,410 mm³ |
@@ -29,22 +29,25 @@ Source: [TDK ELP 102/20/38 datasheet](https://www.tdk-electronics.tdk.com/inf/80
 | Turns, N | **6** |
 | Trace width | **5.42 mm** (fills the whole window) |
 | Gap between turns | 0.5 mm |
-| Clearance to core legs | 0.5 mm on each side |
+| Clearance to core legs | 0.5 mm to the centre leg, 0.5 mm to the outer leg |
 | Window width used | 35.0 mm of 36.0 mm |
 | Winding length (approx.) | 1.30 m |
-| DC resistance (approx.) | 0.118 Ω at 20 °C, 0.141 Ω at 70 °C |
+| DC resistance (approx.) | 0.118 Ω at 20 °C, 0.141 Ω at 70 °C (20 °C + 50 °C rise) |
 
-Trace width was chosen for 15 A rms with ≤ 50 °C rise (IPC-2221, outer layer).
-Temperature rise is still to be checked in Icepak (natural cooling).
+Trace width: IPC-2221 (outer layer) needs at least 4.74 mm for 15 A rms with
+≤ 50 °C rise. We use 5.42 mm to fill the window. The real temperature rise is
+still to be checked in Icepak (natural cooling).
 
-Width check: 6 × 5.42 mm + 5 × 0.5 mm = 35.0 mm.
+Width check: 6 × 5.42 mm + 5 × 0.5 mm = 35.0 mm, plus 2 × 0.5 mm clearance = 36.0 mm.
+With worst-case core tolerances the window is only 35.2 mm, which shrinks the
+clearances to about 0.1 mm each side.
 
 ## 3. Material: 3C95
 
 | Parameter | Value |
 |---|---|
 | Saturation flux density, Bsat | ≈ 530 mT at 25 °C, ≈ 410 mT at 100 °C |
-| Design limit used here | Bpk ≤ 300 mT |
+| Design limit used here | Bpk ≤ 300 mT (saturation margin; core loss not yet checked) |
 | Inductance factor, AL (no gap) | ≈ 8.5 µH/turn² (±25 %), assumed |
 | Inductance, L = AL · N² | **≈ 306 µH** |
 
@@ -60,7 +63,7 @@ See [how the voltage decides the current](../THEORY/02_test_bed_voltage_sets_cur
 |---|---|
 | Switching frequency, f | 20 kHz |
 | Duty cycle | 50 % |
-| Phase shift, φ | 45° |
+| Phase shift, φ | 45° (chosen test point) |
 | Flux per volt of Vdc | ≈ 0.97 mT/V |
 | Current per volt of Vdc | ≈ 10 mA/V (peak) |
 | Flux per amp of peak current | ≈ 95 mT/A |
