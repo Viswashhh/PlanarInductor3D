@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" width="680" height="450" font-family="Arial, Helvetica, sans-serif">
+<rect width="680" height="450" fill="#ffffff"/>
+<g stroke="#999999" stroke-width="0.7" stroke-dasharray="3 3">
+<line x1="100" y1="80" x2="620" y2="80"/><line x1="100" y1="170" x2="620" y2="170"/>
+<line x1="100" y1="270" x2="620" y2="270"/><line x1="100" y1="370" x2="620" y2="370"/>
+</g>
+<g stroke="#bbbbbb" stroke-width="0.7" stroke-dasharray="2 4">
+<line x1="165" y1="50" x2="165" y2="405"/><line x1="360" y1="50" x2="360" y2="405"/><line x1="425" y1="50" x2="425" y2="405"/>
+</g>
+<path d="M100 58 L360 58 L360 102 L620 102" fill="none" stroke="#534AB7" stroke-width="2.5"/>
+<path d="M100 192 L165 192 L165 148 L425 148 L425 192 L620 192" fill="none" stroke="#534AB7" stroke-width="2.5" stroke-dasharray="7 3"/>
+<path d="M100 240 L165 240 L165 270 L360 270 L360 300 L425 300 L425 270 L620 270" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<path d="M100 395 L165 345 L360 345 L425 395 L620 395" fill="none" stroke="#0F6E56" stroke-width="2.5"/>
+<g font-size="14" fill="#222222" font-weight="bold">
+<text x="440" y="36">v1, bridge 1</text><text x="440" y="130">v2, bridge 2 (45° later)</text>
+<text x="440" y="222">vL = v1 − v2</text><text x="440" y="322">iL, inductor current</text>
+</g>
+<g font-size="12" fill="#555555" text-anchor="end">
+<text x="92" y="62">+V</text><text x="92" y="106">−V</text><text x="92" y="152">+V</text><text x="92" y="196">−V</text>
+<text x="92" y="244">+2V</text><text x="92" y="274">0</text><text x="92" y="304">−2V</text>
+<text x="92" y="349">+Ipk</text><text x="92" y="399">−Ipk</text>
+</g>
+<g font-size="12" fill="#555555" text-anchor="middle">
+<text x="100" y="425">0°</text><text x="165" y="425">45°</text><text x="360" y="425">180°</text><text x="425" y="425">225°</text><text x="620" y="425">360°</text>
+</g>
+</svg>
