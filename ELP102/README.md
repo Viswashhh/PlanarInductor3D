@@ -81,3 +81,23 @@ Without an air gap, the current can never reach 15 A without saturating the core
 **Note:** there is no capacitor in the inductor loop. Any small difference
 between the two half-bridges (duty or timing) adds a DC current, and an
 ungapped core saturates easily from DC.
+
+## 5. Safe operating area (Icepak, natural convection)
+
+How much loss the inductor can take before the core or the winding reaches
+**100 C**, with 22 C ambient, the core on an 18 mm wooden board, ASA bobbin,
+no forced air.
+
+![Safe operating area](soa_natural_convection.png)
+
+| Loss in | Other loss | Max loss for 100 C | Hottest part |
+|---|---|---|---|
+| Core | 0 W | 6.3 W | core |
+| Winding | 0 W | 12.7 W | winding |
+
+The safe area is the shaded triangle. For a mix of core and winding loss, stay
+under the straight line between the two limits. That line is an estimate: it
+assumes the two heat sources add up linearly, which a combined simulation
+still has to confirm.
+
+Data and scripts: `ansys-scripts`, `simulations/hqdag1-maxwell/` (RESULTS.md).
